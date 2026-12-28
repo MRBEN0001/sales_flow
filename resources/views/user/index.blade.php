@@ -14,7 +14,7 @@
     <div class="col-lg-12">
         <div class="box">
             <div class="box-header with-border">
-                <button onclick="addForm('{{ route('user.store') }}')" class="btn btn-success btn-flat"><i class="fa fa-plus-circle"></i> Add New System User</button>
+                <button onclick="handleAddUser()" class="btn btn-success btn-flat"><i class="fa fa-plus-circle"></i> Add New System User</button>
             </div>
             <div class="box-body table-responsive">
                 <table class="table table-stiped table-bordered table-hover">
@@ -36,7 +36,14 @@
 
 @push('scripts')
 <script>
-    let table;
+    function handleAddUser() {
+        var plan = '{{ auth()->user()->shop->plan ?? "free" }}';
+        if (plan === 'free') {
+            alert('You are on the Free plan. Upgrade to a paid plan to create multiple cashiers/users.');
+            return;
+        }
+        addForm('{{ route('user.store') }}');
+    }
 
     $(function () {
         table = $('.table').DataTable({
@@ -64,7 +71,7 @@
                         table.ajax.reload();
                     })
                     .fail((errors) => {
-                        alert('Unable to save data');
+                        alert(errors.responseJSON || 'Unable to save data');
                         return;
                     });
             }

@@ -30,6 +30,7 @@ use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\PengeluaranController;
 use App\Http\Controllers\PembelianDetailController;
 use App\Http\Controllers\PenjualanDetailController;
+use App\Http\Controllers\ShopRegistrationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -43,8 +44,11 @@ use App\Http\Controllers\PenjualanDetailController;
 */
 
 Route::get('/', function () {
-    return redirect()->route('login');
+    return view('welcome');
 });
+
+Route::get('/shop/create', [ShopRegistrationController::class, 'create'])->name('shop.create');
+Route::post('/shop/create', [ShopRegistrationController::class, 'store'])->name('shop.store');
 
 Route::group(['middleware' => 'auth'], function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');

@@ -390,11 +390,6 @@ class PenjualanController extends Controller
 
     public function store(Request $request)
     {
-        if (auth()->user()->isPicker()) {
-            return redirect()->route('transaksi.index')
-                ->with('error', 'Your section cannot check out sales. Send the basket to Provisions instead.');
-        }
-
         $penjualan = Penjualan::findOrFail($request->id_penjualan);
         $saleId = $penjualan->id_penjualan;
         $detail = PenjualanDetail::with('produk')

@@ -14,7 +14,7 @@
     <div class="col-lg-12">
         <div class="box">
             <div class="box-header with-border">
-                <button onclick="addForm('{{ route('section.store') }}')" class="btn btn-success btn-flat"><i class="fa fa-plus-circle"></i> Add New Section</button>
+                <button onclick="handleAddSection()" class="btn btn-success btn-flat"><i class="fa fa-plus-circle"></i> Add New Section</button>
             </div>
             <div class="box-body table-responsive">
                 <table class="table table-stiped table-bordered table-hover">
@@ -34,6 +34,14 @@
 
 @push('scripts')
 <script>
+function handleAddSection() {
+        var plan = '{{ auth()->user()->shop->plan ?? "free" }}';
+        if (plan === 'free') {
+            alert('You are on the Free plan. Upgrade to a paid plan to create multiple sections.');
+            return;
+        }
+        addForm('{{ route('section.store') }}');
+    }
     let table;
 
     $(function () {

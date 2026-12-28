@@ -67,6 +67,11 @@ class User extends Authenticatable
         return $query->where('level', '!=', 1);
     }
 
+    public function shop()
+    {
+        return $this->belongsTo(Shop::class);
+    }
+
     public function section()
     {
         return $this->belongsTo(Section::class, 'id_section', 'id_section');
@@ -106,9 +111,7 @@ class User extends Authenticatable
      */
     public function isPicker(): bool
     {
-        return ! $this->isAdmin()
-            && ! is_null($this->id_section)
-            && ! $this->isProvisions();
+        return false;
     }
 
     /**

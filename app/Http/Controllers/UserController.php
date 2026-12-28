@@ -58,6 +58,10 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+        if (auth()->user()->shop && auth()->user()->shop->plan === 'free') {
+            return response()->json('Free plan allows only one user (admin). Upgrade to create more users.', 403);
+        }
+
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
