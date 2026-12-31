@@ -30,7 +30,7 @@ html{scroll-behavior:smooth;}
 .plans{padding:50px 20px;background:#fafafa;}
 .plans h2{text-align:center;margin-bottom:30px;}
 .plan-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
-.plan{background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:30px;text-align:center;}
+.plan{background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:30px;text-align:center;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;}
 .plan.featured{border-color:var(--orange);box-shadow:0 8px 30px rgba(249,115,22,.15);}
 .plan h3{font-size:1.5rem;margin-bottom:6px;}
 .price{font-size:2rem;font-weight:800;color:var(--orange);margin:12px 0;}
@@ -83,44 +83,85 @@ footer{text-align:center;padding:30px;color:#9ca3af;}
 </div>
 <div class="plans" id="plans">
   <h2>Choose Your Plan</h2>
+@php
+    $paidPlans = \App\Models\Plan::where('is_free', false)->get();
+@endphp
   <div class="plan-grid">
     <div class="plan">
-      <h3>Free</h3>
+      <h3>Free Plan</h3>
       <div class="price">Free</div>
       <p>30-day trial</p>
       <ul>
-        <li>Free</li>
+        <li>Free </li>
         <li>One user/cashier</li>
         <li>Unlimited Products</li>
-        {{-- <li>Email support</li> --}}
       </ul>
       <a class="btn btn-outline" href="/shop/create">Start Free Trial</a>
     </div>
-    <div class="plan featured">
-      <h3>Pro</h3>
-      <div class="price">Paid</div>
-      <p>For growing shops</p>
-      <ul>
-       <li>Paid</li>
-        <li>Multiple user/cashier</li>
-        <li>Unlimited Products</li>
-      </ul>
-      <a class="btn btn-primary" href="/shop/create">Choose Pro</a>
-    </div>
+    @foreach($paidPlans as $plan)
     <div class="plan">
-      <h3>Enterprise</h3>
-      <div class="price">Paid</div>
-      <p>For large operations</p>
+      <h3>{{ $plan->name }}</h3>
+      <div class="price">
+        <span class="plan-price" data-monthly="{{ $plan->price_monthly }}" data-yearly="{{ $plan->price_yearly }}">₦{{ number_format($plan->price_monthly) }}</span>
+        <span class="plan-period">/month</span>
+      </div>
+      <select class="plan-billing" style="margin:8px 0;padding:6px;border-radius:6px;">
+        <option value="monthly">Monthly</option>
+        <option value="yearly">Yearly</option>
+      </select>
+      @if($plan->features)
       <ul>
-        <li>Everything in Pro</li>
-        <li>Multi-branch</li>
-        <li>API access</li>
-        <li>Dedicated support</li>
+        @foreach(explode("\n", $plan->features) as $f)
+          @if(trim($f))<li>{{ trim($f) }}</li>@endif
+        @endforeach
       </ul>
-      <a class="btn btn-outline" href="/shop/create">Choose Enterprise</a>
+      @endif
+      <a class="btn btn-primary" href="/shop/create">Choose {{ $plan->name }}</a>
+    </div>
+    @endforeach
+    <div class="plan">
+      <h3>Custom Plan</h3>
+      <div class="price">Custom</div>
+      <p>Tailored to your needs</p>
+      <ul>
+         <li>One-off payment</li>
+        <li>Price is negotiable </li>
+        <li>Dedicated support</li>
+        <li>Flexible features</li>
+      </ul>
+      <a class="btn btn-outline" href="https://wa.me/2348136323444" target="_blank">Contact Us</a>
     </div>
   </div>
-</div>
+  <script>
+  document.querySelectorAll('.plan-billing').forEach(function(sel){
+    sel.addEventListener('change', function(){
+      var card = this.closest('.plan');
+      var price = card.querySelector('.plan-price');
+      var period = card.querySelector('.plan-period');
+      if (this.value === 'monthly') {
+        price.textContent = '₦' + Number(price.dataset.monthly).toLocaleString();
+        period.textContent = '/month';
+      } else {
+        price.textContent = '₦' + Number(price.dataset.yearly).toLocaleString();
+        period.textContent = '/year';
+      }
+    });
+  });
+  </script>
+<section id="how-it-works" style="padding:50px 20px;max-width:1100px;margin:0 auto;">
+  <h2 style="text-align:center;margin-bottom:30px;">How It Works</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
+    <div class="feat"><h3>1. Click "Create your shop" button</h3><p>Use "create your shop button or any plan button"</p></div>
+    <div class="feat"><h3>2. Create Your Shop</h3><p>Create your shop by filling the form</p></div>
+    <div class="feat"><h3>3. Choose Plan</h3><p>You can decide to use free trial plan or paid plan.</p></div>
+    <div class="feat"><h3>4. Login to your shop</h3><p>Login with your shop email and password</p></div>
+        <div class="feat"><h3>1. Set your shop </h3><p>Got to setting to set up your shop name and other details</p></div>
+
+    <div class="feat"><h3>5. Enjoy the system</h3><p> Start making sales , Monitor sales, inventory, and reports from your dashboard.</p></div>
+      <div class="feat"><h3>6. Feel free to reach out to our support team, and we’ll be happy to walk you through it.</h3>
+
+  </div>
+</section>
 <section id="contact" style="padding:40px 20px;text-align:center;background:#1f2937;color:#fff;">
   <h2 style="margin-bottom:16px;color:#fff;">Contact Us</h2>
   <p style="font-size:1rem;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;">
@@ -129,5 +170,30 @@ footer{text-align:center;padding:30px;color:#9ca3af;}
   </p>
 </section>
 <footer style="text-align:center;padding:20px;color:#9ca3af;background:#1f2937;">SalesFlow &copy; 2026</footer>
+<div class="wa-popup" id="wa-popup">
+  <button class="wa-close" id="wa-close" aria-label="Close">&times;</button>
+  <p>Feel free to reach out to our support team, and we’ll be happy to walk you through it.</p>
+  <a href="https://wa.me/2348136323444" target="_blank">Chat on WhatsApp</a>
+</div>
+<a class="wa-float" href="https://wa.me/2348136323444" target="_blank" aria-label="WhatsApp Support">
+  <span class="wa-dots"><span></span><span></span><span></span></span>
+</a>
+<style>
+.wa-float{position:fixed;bottom:24px;right:24px;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:999;text-decoration:none;}
+.wa-dots{display:flex;gap:4px;}
+.wa-dots span{width:6px;height:6px;border-radius:50%;background:#fff;animation:wa-bounce 1.2s infinite ease-in-out;}
+.wa-dots span:nth-child(2){animation-delay:.2s;}
+.wa-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes wa-bounce{0%,80%,100%{transform:scale(.6);opacity:.6;}40%{transform:scale(1);opacity:1;}}
+.wa-popup{position:fixed;bottom:96px;right:24px;max-width:320px;background:#fff;border-radius:12px;padding:18px 18px 16px;box-shadow:0 12px 30px rgba(0,0,0,.2);z-index:999;display:none;font-size:1rem;color:#1f2937;}
+.wa-popup p{margin:0 0 8px;}
+.wa-popup a{color:#25d366;font-weight:600;text-decoration:none;}
+.wa-close{position:absolute;top:6px;right:10px;border:none;background:transparent;font-size:1.2rem;cursor:pointer;color:#9ca3af;}
+.wa-close:hover{color:#1f2937;}
+</style>
+<script>
+setTimeout(function(){ document.getElementById('wa-popup').style.display='block'; }, 5000);
+document.getElementById('wa-close').addEventListener('click', function(){ document.getElementById('wa-popup').style.display='none'; });
+</script>
 </body>
 </html>

@@ -28,6 +28,11 @@
                     <i class="fa fa-building"></i> <span>All Shops</span>
                 </a>
             </li>
+            <li>
+                <a href="{{ route('superadmin.plans.index') }}">
+                    <i class="fa fa-tags"></i> <span>Plans</span>
+                </a>
+            </li>
             @endif
 
             @if (! auth()->user()->isSuperAdmin())

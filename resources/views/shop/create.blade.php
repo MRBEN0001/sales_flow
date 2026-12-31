@@ -32,6 +32,28 @@ input{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;fo
 <div class="container">
   <form method="POST" action="{{ route('shop.store') }}">
     @csrf
+    @php
+    $plans = \App\Models\Plan::where('is_free', false)->where('name', '!=', 'Custom Plan')->get();
+@endphp
+@php
+    $plans = \App\Models\Plan::where('is_free', false)->where('name', '!=', 'Custom Plan')->get();
+@endphp
+<div class="form-group">
+      <label>Plan</label>
+      <select name="plan" id="plan" required>
+        <option value="free">Free (30-day trial)</option>
+        @foreach($plans as $p)
+          <option value="{{ $p->name }}">{{ $p->name }}</option>
+        @endforeach
+      </select>
+    </div>
+    <div class="form-group" id="billing-group" style="display:none;">
+      <label>Billing</label>
+      <select name="billing" id="billing">
+        <option value="monthly">Monthly</option>
+        <option value="yearly">Yearly</option>
+      </select>
+    </div>
     <div class="form-group">
       <label>Shop Name</label>
       <input type="text" name="shop_name" required>
@@ -56,5 +78,10 @@ input{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;fo
   </form>
   <div class="link">Already have an account? <a href="{{ route('login') }}">Login</a></div>
 </div>
+<script>
+    document.getElementById('plan').addEventListener('change', function () {
+        document.getElementById('billing-group').style.display = this.value === 'free' ? 'none' : 'block';
+    });
+</script>
 </body>
 </html>
