@@ -30,7 +30,7 @@ use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\PengeluaranController;
 use App\Http\Controllers\PembelianDetailController;
 use App\Http\Controllers\PenjualanDetailController;
-use App\Http\Controllers\ShopRegistrationController;
+use App\Http\Controllers\SuperAdminController;
 
 /*
 |--------------------------------------------------------------------------
@@ -209,4 +209,11 @@ Route::group(['middleware' => 'auth'], function () {
 
     Route::get('/produk/barcode/all', [ProdukController::class, 'viewAllBarcode'])->name('produk.barcode.all');
 
+    Route::group(['middleware' => 'level:0'], function () {
+        Route::get('/superadmin/shops', [SuperAdminController::class, 'shops'])->name('superadmin.shops');
+        Route::get('/superadmin/shops/{shop}', [SuperAdminController::class, 'show'])->name('superadmin.shops.show');
+        Route::put('/superadmin/shops/{shop}', [SuperAdminController::class, 'update'])->name('superadmin.shops.update');
+        Route::delete('/superadmin/shops/{shop}', [SuperAdminController::class, 'destroy'])->name('superadmin.shops.destroy');
+        Route::get('/superadmin/shops/{shop}/login', [SuperAdminController::class, 'loginAs'])->name('superadmin.shops.login');
+    });
 });

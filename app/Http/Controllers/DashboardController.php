@@ -44,6 +44,10 @@ class DashboardController extends Controller
 
         $tanggal_awal = date('Y-m-01');
 
+if (auth()->user()->isSuperAdmin()) {
+            return view('superadmin.dashboard');
+        }
+
         if (auth()->user()->level == 1) {
             return view('admin.dashboard', compact('kategori', 'produk', 'supplier', 'member', 'penjualan', 'pengeluaran', 'pembelian', 'tanggal_awal', 'tanggal_akhir', 'data_tanggal', 'data_pendapatan'));
         } else {

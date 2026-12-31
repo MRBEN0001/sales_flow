@@ -87,10 +87,15 @@ class User extends Authenticatable
      */
     const PICKER_SECTION = 'PHARMACY';
 
-    public function isAdmin(): bool
-    {
-        return (int) $this->level === 1;
-    }
+public function isSuperAdmin(): bool
+{
+    return $this->level === 0;
+}
+
+public function isAdmin(): bool
+{
+    return $this->level === 1;
+}
 
     public function sectionName(): ?string
     {

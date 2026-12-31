@@ -87,7 +87,7 @@ Sales Transactions
                 @if(! $isPicker)
                 <div class="row">
                     <div class="col-lg-8">
-                        <div class="tampil-bayar bg-primary"></div>
+                        <div class="tampil-bayar bg-brand"></div>
                         <div class="tampil-terbilang"></div>
                     </div>
                     <div class="col-lg-4">

@@ -22,6 +22,15 @@
                 </a>
             </li>
 
+            @if (auth()->user()->isSuperAdmin())
+            <li>
+                <a href="{{ route('superadmin.shops') }}">
+                    <i class="fa fa-building"></i> <span>All Shops</span>
+                </a>
+            </li>
+            @endif
+
+            @if (! auth()->user()->isSuperAdmin())
             @if (auth()->user()->level == 1)
             <li class="header">MASTER</li>
             <li>
@@ -153,6 +162,7 @@
                     <i class="fa fa-cart-plus"></i> <span>New Sale</span>
                 </a>
             </li>
+            @endif
             @endif
         </ul>
     </section>
