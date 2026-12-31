@@ -30,6 +30,8 @@ use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\PengeluaranController;
 use App\Http\Controllers\PembelianDetailController;
 use App\Http\Controllers\PenjualanDetailController;
+use App\Http\Controllers\PlanController;
+use App\Http\Controllers\ShopRegistrationController;
 use App\Http\Controllers\SuperAdminController;
 
 /*
@@ -210,6 +212,12 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/produk/barcode/all', [ProdukController::class, 'viewAllBarcode'])->name('produk.barcode.all');
 
     Route::group(['middleware' => 'level:0'], function () {
+        Route::get('/superadmin/plans', [PlanController::class, 'index'])->name('superadmin.plans.index');
+        Route::get('/superadmin/plans/create', [PlanController::class, 'create'])->name('superadmin.plans.create');
+        Route::post('/superadmin/plans', [PlanController::class, 'store'])->name('superadmin.plans.store');
+        Route::get('/superadmin/plans/{plan}/edit', [PlanController::class, 'edit'])->name('superadmin.plans.edit');
+        Route::put('/superadmin/plans/{plan}', [PlanController::class, 'update'])->name('superadmin.plans.update');
+        Route::delete('/superadmin/plans/{plan}', [PlanController::class, 'destroy'])->name('superadmin.plans.destroy');
         Route::get('/superadmin/shops', [SuperAdminController::class, 'shops'])->name('superadmin.shops');
         Route::get('/superadmin/shops/{shop}', [SuperAdminController::class, 'show'])->name('superadmin.shops.show');
         Route::put('/superadmin/shops/{shop}', [SuperAdminController::class, 'update'])->name('superadmin.shops.update');

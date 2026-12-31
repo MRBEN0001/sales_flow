@@ -21,12 +21,22 @@ class ShopRegistrationController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
+            'plan' => 'nullable|string',
+            'billing' => 'nullable|in:monthly,yearly',
         ]);
+
+        $planName = $request->input('plan', 'free');
+        $isFree = ($planName === 'free');
+        if ($isFree) {
+            $planEnds = now()->addDays(30);
+        } else {
+            $planEnds = $request->input('billing') === 'yearly' ? now()->addDays(365) : now()->addDays(30);
+        }
 
         $shop = Shop::create([
             'name' => $request->shop_name,
-            'plan' => 'free',
-            'plan_ends_at' => now()->addDays(30),
+            'plan' => $planName,
+            'plan_ends_at' => $planEnds,
         ]);
 
         User::create([
