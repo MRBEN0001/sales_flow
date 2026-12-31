@@ -10,6 +10,7 @@
 @endsection
 
 @section('content')
+<style>.btn-brand{background:#f97316;color:#fff;}.btn-brand:hover,.btn-brand:focus{background:#ea580c;color:#fff;}</style>
 <!-- Small boxes (Stat box) -->
 <div class="row">
     <div class="col-lg-12">
@@ -18,7 +19,7 @@
                 <h1>WELCOME,</h1>
                 <h2>You are logged in as CASHIER</h2>
                 <br><br>
-                <a href="{{ route('transaksi.baru') }}" class="btn btn-success btn-lg">New Transaction</a>
+                <a href="{{ route('transaksi.baru') }}" class="btn btn-brand btn-lg">New Transaction</a>
                 <br><br><br>
             </div>
         </div>

@@ -26,7 +26,7 @@ class ShopRegistrationController extends Controller
         $shop = Shop::create([
             'name' => $request->shop_name,
             'plan' => 'free',
-            'trial_ends_at' => now()->addDays(30),
+            'plan_ends_at' => now()->addDays(30),
         ]);
 
         User::create([

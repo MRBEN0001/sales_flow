@@ -33,6 +33,8 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
 
+    <link rel="stylesheet" href="{{ asset('css/brand.css') }}">
+
     @stack('css')
 </head>
 <!-- visit "codeastro" for more projects! -->

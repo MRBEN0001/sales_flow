@@ -1,0 +1,93 @@
+:root {
+    --brand: #f97316;
+    --brand-dark: #ea580c;
+    --brand-light: #fff7ed;
+}
+
+.skin-green .main-header,
+.skin-green .main-header .logo,
+.skin-green .main-header .navbar {
+    background: #1f2937;
+}
+
+.skin-green .main-header .logo b,
+.skin-green .main-header .logo-lg b {
+    color: #fff;
+}
+
+.skin-green .main-header .navbar a {
+    color: #fff;
+}
+
+.skin-green .main-header .logo:hover {
+    background: #111827;
+}
+
+.box {
+    border-top: 3px solid var(--brand);
+}
+
+.box-header {
+    border-bottom: 1px solid #fed7aa;
+    background: var(--brand-light);
+}
+
+.btn-primary,
+.btn-success {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-success:hover,
+.btn-success:focus,
+.btn-primary:active,
+.btn-success:active {
+    background: var(--brand-dark);
+    border-color: var(--brand-dark);
+    color: #fff;
+}
+
+.btn-outline {
+    color: var(--brand);
+    border-color: var(--brand);
+}
+
+.btn-outline:hover,
+.btn-outline:focus {
+    background: var(--brand);
+    color: #fff;
+}
+
+.table > thead > tr > th {
+    background: var(--brand-light);
+    color: #9a3412;
+}
+
+.pagination > .active > a,
+.pagination > .active > a:hover,
+.pagination > .active > a:focus {
+    background: var(--brand);
+    border-color: var(--brand);
+}
+
+.label-brand {
+    background: var(--brand);
+}
+
+.text-brand {
+    color: var(--brand);
+}
+
+.bg-brand {
+    background: var(--brand);
+    color: #fff;
+}
+
+.bg-brand:hover,
+.bg-brand:focus {
+    background: var(--brand-dark);
+    color: #fff;
+}

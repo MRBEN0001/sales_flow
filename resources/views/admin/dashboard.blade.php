@@ -10,11 +10,12 @@
 @endsection
 
 @section('content')
+<style>.bg-brand{background:#f97316;color:#fff;}.bg-brand:hover,.bg-brand:focus{background:#ea580c;color:#fff;}</style>
 <!-- Small boxes (Stat box) -->
 <div class="row">
     <div class="col-lg-4 col-md-6 col-sm-12">
         <!-- small box -->
-        <div class="small-box bg-primary">
+        <div class="small-box bg-brand">
             <div class="inner">
                 <h3>{{ $kategori }}</h3>
 
@@ -29,7 +30,7 @@
     <!-- ./col --><!-- visit "codeastro" for more projects! -->
     <div class="col-lg-4 col-md-6 col-sm-12">
         <!-- small box -->
-        <div class="small-box bg-purple">
+        <div class="small-box bg-brand">
             <div class="inner">
                 <h3>{{ $produk }}</h3>
 
@@ -44,7 +45,7 @@
     <!-- ./col -->
     <div class="col-lg-4 col-md-6 col-sm-12">
         <!-- small box -->
-        <div class="small-box bg-yellow">
+        <div class="small-box bg-brand">
             <div class="inner">
                 <h3>{{ $member }}</h3>
 
@@ -59,7 +60,7 @@
     <!-- ./col -->
     <div class="col-lg-4 col-md-6 col-sm-12">
         <!-- small box -->
-        <div class="small-box bg-olive">
+        <div class="small-box bg-brand">
             <div class="inner">
                 <h3>{{ $supplier }}</h3>
 
@@ -76,7 +77,7 @@
     <div class="row">
         <div class="col-lg-4 col-md-6 col-sm-12">
                 <!-- small box -->
-                <div class="small-box bg-green">
+                <div class="small-box bg-brand">
                     <div class="inner">
                         {{-- <h3>{{ $penjualan }}</h3> --}}
 
@@ -112,7 +113,7 @@
             <!-- visit "codeastro" for more projects! -->
             {{-- <div class="col-lg-4 col-xs-6">
                 <!-- small box Total Purchase -->
-                <div class="small-box bg-green">
+                <div class="small-box bg-brand">
                     <div class="inner">
                         <h3>{{ $pembelian }}</h3>
         
