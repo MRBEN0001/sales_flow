@@ -18,7 +18,7 @@ class ShopRegistrationController extends Controller
     {
         $request->validate([
             'shop_name' => 'required|string|max:255',
-            'name' => 'required|string|max:255',
+            'phone' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
             'plan' => 'nullable|string',
@@ -33,20 +33,26 @@ class ShopRegistrationController extends Controller
             $planEnds = $request->input('billing') === 'yearly' ? now()->addDays(365) : now()->addDays(30);
         }
 
-        $shop = Shop::create([
-            'name' => $request->shop_name,
-            'plan' => $planName,
-            'plan_ends_at' => $planEnds,
-        ]);
+        try {
+            $shop = Shop::create([
+                'name' => $request->shop_name,
+                'phone' => $request->phone,
+                'email' => $request->email,
+                'plan' => $planName,
+                'plan_ends_at' => $planEnds,
+            ]);
 
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'level' => 1,
-            'shop_id' => $shop->id,
-        ]);
+            User::create([
+                'name' => $request->shop_name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+                'level' => 1,
+                'shop_id' => $shop->id,
+            ]);
 
-        return redirect()->route('login')->with('success', 'Shop created. Please login.');
+            return redirect()->route('login')->with('success', 'Shop created successfully. Login with your shop email and password.');
+        } catch (\Throwable $e) {
+            return back()->with('error', 'Shop could not be created. Please try again.');
+        }
     }
 }

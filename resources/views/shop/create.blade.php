@@ -30,6 +30,21 @@ input{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;fo
   <p>Start your free 30-day trial</p>
 </div>
 <div class="container">
+  @if(session('success'))
+    <div style="background:#dcfce7;color:#166534;padding:10px;border-radius:8px;margin-bottom:16px;">{{ session('success') }}</div>
+  @endif
+  @if(session('error'))
+    <div style="background:#fee2e2;color:#991b1b;padding:10px;border-radius:8px;margin-bottom:16px;">{{ session('error') }}</div>
+  @endif
+  @if($errors->any())
+    <div style="background:#fee2e2;color:#991b1b;padding:10px;border-radius:8px;margin-bottom:16px;">
+      <ul style="margin:0;">
+        @foreach($errors->all() as $e)
+          <li>{{ $e }}</li>
+        @endforeach
+      </ul>
+    </div>
+  @endif
   <form method="POST" action="{{ route('shop.store') }}">
     @csrf
     @php
@@ -59,8 +74,8 @@ input{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;fo
       <input type="text" name="shop_name" required>
     </div>
     <div class="form-group">
-      <label>Admin Name</label>
-      <input type="text" name="name" required>
+      <label>Shop Phone</label>
+      <input type="text" name="phone" required>
     </div>
     <div class="form-group">
       <label>Email</label>
@@ -68,11 +83,14 @@ input{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;fo
     </div>
     <div class="form-group">
       <label>Password</label>
-      <input type="password" name="password" required>
+<input type="password" name="password" required value="{{ old('password') }}">
     </div>
     <div class="form-group">
       <label>Confirm Password</label>
-      <input type="password" name="password_confirmation" required>
+      <input type="password" name="password_confirmation" required value="{{ old('password_confirmation') }}">
+      @error('password')
+        <p style="color:#b91c1c;font-size:.85rem;margin-top:6px;">The password confirmation does not match.</p>
+      @enderror
     </div>
     <button type="submit" class="btn">Create Shop</button>
   </form>

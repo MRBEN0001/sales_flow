@@ -221,6 +221,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('/superadmin/shops', [SuperAdminController::class, 'shops'])->name('superadmin.shops');
         Route::get('/superadmin/shops/{shop}', [SuperAdminController::class, 'show'])->name('superadmin.shops.show');
         Route::put('/superadmin/shops/{shop}', [SuperAdminController::class, 'update'])->name('superadmin.shops.update');
+        Route::put('/superadmin/shops/{shop}/plan', [SuperAdminController::class, 'updatePlan'])->name('superadmin.shops.plan');
         Route::delete('/superadmin/shops/{shop}', [SuperAdminController::class, 'destroy'])->name('superadmin.shops.destroy');
         Route::get('/superadmin/shops/{shop}/login', [SuperAdminController::class, 'loginAs'])->name('superadmin.shops.login');
     });
