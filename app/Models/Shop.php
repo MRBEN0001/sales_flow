@@ -12,7 +12,7 @@ class Shop extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'plan', 'plan_ends_at'];
+    protected $fillable = ['name', 'phone', 'email', 'plan', 'plan_ends_at'];
 
     public function users(): HasMany
     {

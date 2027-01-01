@@ -124,9 +124,11 @@ footer{text-align:center;padding:30px;color:#9ca3af;}
       <div class="price">Custom</div>
       <p>Tailored to your needs</p>
       <ul>
+         <li>Paid</li>
          <li>One-off payment</li>
         <li>Price is negotiable </li>
         <li>Dedicated support</li>
+        <li>All features</li>
         <li>Flexible features</li>
       </ul>
       <a class="btn btn-outline" href="https://wa.me/2348136323444" target="_blank">Contact Us</a>
